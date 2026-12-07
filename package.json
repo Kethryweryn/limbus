@@ -62,7 +62,8 @@
   },
   "overrides": {
     "@hono/node-server": "^1.19.14",
-    "effect": "^3.22.5"
+    "effect": "^3.22.5",
+    "tar": "^8.1.4"
   },
   "engines": {
     "node": ">=24"
