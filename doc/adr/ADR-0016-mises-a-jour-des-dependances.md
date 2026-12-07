@@ -33,6 +33,10 @@ Les dépendances n'étaient pas suivies. Fusionner une PR de mise à jour la dé
 
 Quand un avis grave vise un paquet qu'une dépendance épingle à une version exacte, et qu'une version corrigée existe dans la même majeure, on force cette version par `overrides` dans `package.json`, sans attendre la dépendance. Premier cas : `effect` (avis [GHSA-7589-6fvf-x4pw](https://github.com/advisories/GHSA-7589-6fvf-x4pw), corrigé en 3.22.1), que `@prisma/config` épingle en 3.20.0. `effect` ne sert qu'à l'outil Prisma en ligne de commande : il n'est pas dans le serveur en service, mais le déploiement lance cet outil sur le serveur (`prisma generate`, `prisma migrate deploy`) ; les tests d'intégration de la CI jouent les migrations avec la version forcée. Le forçage de `@hono/node-server`, plus ancien, suit la même forme. Un forçage se retire quand la dépendance demande elle-même une version corrigée. L'exemption d'[ADR-0094](ADR-0094-exemptions-de-l-audit.md) reste réservée aux avis sans version corrigée.
 
+## Note du 2026-12-07
+
+Le forçage s'étend à un avis grave dont le seul correctif est dans une autre majeure, quand le paquet ne sert qu'à construire l'application. Premier cas : `tar`, dont la version 7 cumule des avis graves (par exemple [GHSA-mpg7-vg3p-wc3m](https://github.com/advisories/GHSA-mpg7-vg3p-wc3m)) corrigés seulement en 8. `@mapbox/node-pre-gyp`, qu'emploie `@vercel/nft` dans la construction par Nitro, demande `tar` ^7 : on force ^8.1.4. Il n'est pas dans le serveur en service ; la construction de la CI vérifie que tout marche avec la version forcée. Le forçage se retire quand `@mapbox/node-pre-gyp` demande lui-même la version 8. Les avis sur `cross-spawn` et `ws`, corrigés dans la majeure demandée, n'ont demandé qu'une mise à jour du verrou.
+
 ## Conséquences
 
 - Les correctifs de sécurité arrivent avec 7 jours de retard ; `npm audit` en CI signale entre-temps les vulnérabilités graves des dépendances de production. Depuis [ADR-0094](ADR-0094-exemptions-de-l-audit.md), un avis sans correctif qui ne touche pas le serveur en service peut en être exempté, nommément.
