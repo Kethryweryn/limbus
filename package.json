@@ -63,7 +63,10 @@
   "overrides": {
     "@hono/node-server": "^1.19.14",
     "effect": "^3.22.5",
-    "tar": "^8.1.4"
+    "tar": "^8.1.4",
+    "glob@11": "^14.0.6",
+    "glob@13": "^14.0.6",
+    "minimatch@10": "^11.0.10"
   },
   "engines": {
     "node": ">=24"
