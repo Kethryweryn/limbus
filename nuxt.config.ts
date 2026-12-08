@@ -49,7 +49,7 @@ export default defineNuxtConfig({
     }
   },
   compatibilityDate: '2025-04-07',
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   modules: ['@nuxt/ui', '@nuxt/eslint', '@pinia/nuxt', '@vite-pwa/nuxt', 'nuxt-security'],
   // Icônes livrées avec Limbus (US-250, ADR-0091) : servies par Limbus, et embarquées dans le code de la page (celles
   // écrites dans les .vue et .ts, et celles de Nuxt UI, qu'il ajoute lui-même) ; jamais demandées à api.iconify.design,

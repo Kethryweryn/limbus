@@ -183,13 +183,13 @@ export async function orgaGame(prisma: TestPrisma, base: string, data: { publish
   return await prisma.game.create({ data: { title, slug: slugOf(title), description: '', ownerId: owner.id, ...data } })
 }
 
-// Carte cliquable d'une liste, par son titre ; celui d'un objet en plusieurs exemplaires finit par sa quantité (« × 3 »)
-// Textes successifs d'un élément, relevés à chaque changement : pour vérifier un affichage passager
+// Textes affichés successifs d'un élément, relevés à chaque changement : pour vérifier un affichage passager. innerText
+// sépare les blocs par un saut de ligne, là où textContent collerait un titre finissant par un chiffre au compteur suivant
 export async function recordTexts(locator: Locator) {
   await locator.evaluate((element) => {
     const seen: string[] = []
     Object.assign(element, { __texts: seen })
-    new MutationObserver(() => seen.push(element.textContent ?? '')).observe(element, { childList: true, subtree: true, characterData: true })
+    new MutationObserver(() => seen.push((element as HTMLElement).innerText)).observe(element, { childList: true, subtree: true, characterData: true })
   })
   return () => locator.evaluate((element) => (element as unknown as { __texts: string[] }).__texts)
 }
@@ -207,6 +207,7 @@ export function expectSteadyDownloadTotal(texts: string[]) {
   expect(counts.at(-1)?.done).toBe(counts[0]?.total)
 }
 
+// Carte cliquable d'une liste, par son titre ; celui d'un objet en plusieurs exemplaires finit par sa quantité (« × 3 »)
 export function cardByTitle(page: Page, title: string) {
   return page.locator('[role="link"]').filter({ has: page.getByRole('heading', { name: new RegExp(`^${escapeRegExp(title)}( × \\d+)?$`) }) })
 }
