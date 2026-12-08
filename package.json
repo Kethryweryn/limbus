@@ -33,7 +33,7 @@
     "jsonwebtoken": "^9.0.3",
     "libphonenumber-js": "^1.13.17",
     "nodemailer": "^10.6.2",
-    "nuxt": "^4.6.4",
+    "nuxt": "^4.7.1",
     "nuxt-security": "^2.7.0",
     "pdf-lib": "^1.17.1",
     "pg": "^8.16.3",
@@ -61,7 +61,6 @@
     "workbox-build": "^7.3.0"
   },
   "overrides": {
-    "@hono/node-server": "^1.19.14",
     "effect": "^3.22.5",
     "tar": "^8.1.4",
     "glob@11": "^14.0.6",

@@ -41,6 +41,10 @@ Le forçage s'étend à un avis grave dont le seul correctif est dans une autre 
 
 Le même forçage s'applique aux avis moyens que Dependabot signale, pour fermer ses alertes, quand le paquet ne sert qu'à la construction ou aux outils de développement. Le forçage vise seulement les majeures touchées, pour ne pas casser les dépendants d'une autre majeure : `glob@11` et `glob@13` (`workbox-build`, `@vercel/nft`) passent en ^14.0.6, et `minimatch@10` (`readdir-glob`, `typescript-eslint`) passe en ^11.0.10. `minimatch` 11 a retiré `makeRe`, qu'appelait `eslint-plugin-import-x` 4.17 ; le verrou passe donc à la 4.19, qui ne l'appelle plus. Ces forçages se retirent quand les dépendants demandent eux-mêmes les versions corrigées.
 
+## Note du 2026-12-08
+
+Le forçage de `@hono/node-server` est retiré : plus aucune dépendance ne tire ce paquet, absent du verrou. Un forçage se retire aussi quand le paquet qu'il vise a quitté l'arbre des dépendances.
+
 ## Conséquences
 
 - Les correctifs de sécurité arrivent avec 7 jours de retard ; `npm audit` en CI signale entre-temps les vulnérabilités graves des dépendances de production. Depuis [ADR-0094](ADR-0094-exemptions-de-l-audit.md), un avis sans correctif qui ne touche pas le serveur en service peut en être exempté, nommément.
