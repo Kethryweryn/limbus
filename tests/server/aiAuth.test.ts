@@ -11,6 +11,7 @@ import {
 } from '~/server/utils/aiAuth'
 import { accessibleGameWhere } from '~/server/utils/gameAccess'
 import { closedAnswers, processedAffinities } from '~/server/mcp/registrationProjection'
+import { mergedBody } from '~/server/mcp/contentWrites'
 
 // Serveur d'autorisation des assistants d'IA (US-121) et ce qu'ils voient d'une inscription (US-122, SPEC-014 R8)
 
@@ -143,8 +144,7 @@ describe('inscription vue par un assistant', () => {
 })
 
 describe('modification par un assistant', () => {
-  it('complète les champs donnés avec la fiche actuelle, liens et fichiers compris', async () => {
-    const { mergedBody } = await import('~/server/mcp/contentWrites')
+  it('complète les champs donnés avec la fiche actuelle, liens et fichiers compris', () => {
     const current = { name: 'Garde', pitch: 'Ancien', backgroundDocumentUrl: 'https://exemple.test/bg.pdf', characterIds: ['c1', 'c2'], characters: undefined, gameId: 'g1' }
     expect(mergedBody(current, { pitch: 'Nouveau', characterIds: undefined })).toEqual({
       name: 'Garde', pitch: 'Nouveau', backgroundDocumentUrl: 'https://exemple.test/bg.pdf', characterIds: ['c1', 'c2'], gameId: 'g1'

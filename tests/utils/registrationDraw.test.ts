@@ -34,6 +34,7 @@ describe('computeDraw (US-093, R18)', () => {
     expect(result.rejected).toEqual([])
   })
 
+  // 2 000 tirages, pour une proportion stable : plus de 5 s sur une machine chargée
   it('un poids 2 double à peu près les chances d’être tirée (R17)', async () => {
     let favouredWins = 0
     const runs = 2000
@@ -49,7 +50,7 @@ describe('computeDraw (US-093, R18)', () => {
     // Deux chances sur trois
     expect(favouredWins / runs).toBeGreaterThan(0.62)
     expect(favouredWins / runs).toBeLessThan(0.71)
-  })
+  }, 20_000)
 
   it('équilibre : chacune prend une place de sa valeur ; une valeur sans candidates laisse ses places libres', async () => {
     const candidates = [

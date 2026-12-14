@@ -96,8 +96,8 @@ function removeRib() {
 
 // Le RIB affiché suit celui enregistré : un enregistrement refusé remet le précédent
 async function saveRib(ribUrl: string) {
-  const previous = settings.value.paymentRibUrl
-  settings.value.paymentRibUrl = ribUrl
-  if (!await save()) settings.value.paymentRibUrl = previous
+  const previous = settings.paymentRibUrl
+  settings.paymentRibUrl = ribUrl
+  if (!await save()) settings.paymentRibUrl = previous
 }
 </script>
