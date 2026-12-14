@@ -143,6 +143,7 @@ describe('inscription vue par un assistant', () => {
 })
 
 describe('modification par un assistant', () => {
+  // Le premier import des écritures des assistants charge un gros graphe de modules : il dépasse 5 s sur une machine chargée
   it('complète les champs donnés avec la fiche actuelle, liens et fichiers compris', async () => {
     const { mergedBody } = await import('~/server/mcp/contentWrites')
     const current = { name: 'Garde', pitch: 'Ancien', backgroundDocumentUrl: 'https://exemple.test/bg.pdf', characterIds: ['c1', 'c2'], characters: undefined, gameId: 'g1' }
@@ -150,5 +151,5 @@ describe('modification par un assistant', () => {
       name: 'Garde', pitch: 'Nouveau', backgroundDocumentUrl: 'https://exemple.test/bg.pdf', characterIds: ['c1', 'c2'], gameId: 'g1'
     })
     expect(mergedBody(current, { characterIds: [] }).characterIds).toEqual([])
-  })
+  }, 20_000)
 })
