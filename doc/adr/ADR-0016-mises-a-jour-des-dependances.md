@@ -45,6 +45,10 @@ Le même forçage s'applique aux avis moyens que Dependabot signale, pour fermer
 
 Le forçage de `@hono/node-server` est retiré : plus aucune dépendance ne tire ce paquet, absent du verrou. Un forçage se retire aussi quand le paquet qu'il vise a quitté l'arbre des dépendances.
 
+## Note du 2026-12-21
+
+`magic-string` 1.x est forcée en 1.4.5 (`"magic-string@1": "1.4.5"`). Le verrou de la PR Dependabot 285 gardait la 1.4.5, mais `npm ci` la refusait et réclamait la 1.5.2, publiée le jour même ; `npm install` aurait donc installé une version sans les 7 jours d’attente. Les paquets qui demandent la 0.30 ne sont pas touchés. À retirer une fois la 1.5.x vieille de 7 jours : supprimer la ligne, relancer `npm install` et vérifier `npm ci`.
+
 ## Conséquences
 
 - Les correctifs de sécurité arrivent avec 7 jours de retard ; `npm audit` en CI signale entre-temps les vulnérabilités graves des dépendances de production. Depuis [ADR-0094](ADR-0094-exemptions-de-l-audit.md), un avis sans correctif qui ne touche pas le serveur en service peut en être exempté, nommément.
