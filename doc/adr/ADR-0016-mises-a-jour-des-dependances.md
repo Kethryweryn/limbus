@@ -49,6 +49,10 @@ Le forçage de `@hono/node-server` est retiré : plus aucune dépendance ne tire
 
 `magic-string` 1.x est forcée en 1.4.5 (`"magic-string@1": "1.4.5"`). Le verrou de la PR Dependabot 285 gardait la 1.4.5, mais `npm ci` la refusait et réclamait la 1.5.2, publiée le jour même ; `npm install` aurait donc installé une version sans les 7 jours d’attente. Les paquets qui demandent la 0.30 ne sont pas touchés. À retirer une fois la 1.5.x vieille de 7 jours : supprimer la ligne, relancer `npm install` et vérifier `npm ci`.
 
+## Note du 2026-12-28
+
+`mysql2` est forcée en ^3.25.0 pour fermer l’avis grave GHSA-f763-mv98-7rv9 (injection SQL), qui bloquait l’audit de la CI. Prisma la fixe en 3.24.4 et db0 (par @nuxt/fonts) la tire aussi ; Limbus, sur PostgreSQL, ne la charge jamais. La 3.27.0 installée a plus de 7 jours ; sa dépendance `sql-escaper` est gardée en 1.10.5 dans le verrou, la 1.10.6 n’ayant que 3 jours. À retirer quand Prisma demande une `mysql2` corrigée. `postcss-selector-parser` passe en 7.2.1 sans forçage, ce qui ferme l’avis moyen. Le forçage de `magic-string` reste : la 1.5.3, dernière version, n’a pas encore 7 jours.
+
 ## Conséquences
 
 - Les correctifs de sécurité arrivent avec 7 jours de retard ; `npm audit` en CI signale entre-temps les vulnérabilités graves des dépendances de production. Depuis [ADR-0094](ADR-0094-exemptions-de-l-audit.md), un avis sans correctif qui ne touche pas le serveur en service peut en être exempté, nommément.
