@@ -51,7 +51,7 @@ Le forçage de `@hono/node-server` est retiré : plus aucune dépendance ne tire
 
 ## Note du 2026-12-28
 
-`mysql2` est forcée en ^3.25.0 pour fermer l’avis grave GHSA-f763-mv98-7rv9 (injection SQL), qui bloquait l’audit de la CI. Prisma la fixe en 3.24.4 et db0 (par @nuxt/fonts) la tire aussi ; Limbus, sur PostgreSQL, ne la charge jamais. La 3.27.0 installée a plus de 7 jours ; sa dépendance `sql-escaper` est gardée en 1.10.5 dans le verrou, la 1.10.6 n’ayant que 3 jours. À retirer quand Prisma demande une `mysql2` corrigée. `postcss-selector-parser` passe en 7.2.1 sans forçage, ce qui ferme l’avis moyen. Le forçage de `magic-string` reste : la 1.5.3, dernière version, n’a pas encore 7 jours.
+`mysql2` est forcée en ^3.25.0 pour fermer l’avis grave GHSA-f763-mv98-7rv9 (injection SQL), qui bloquait l’audit de la CI. Prisma la fixe en 3.24.4 et db0 (par @nuxt/fonts) la tire aussi ; Limbus, sur PostgreSQL, ne la charge jamais. La 3.27.0 installée a plus de 7 jours ; sa dépendance `sql-escaper` est gardée en 1.10.5 dans le verrou, la 1.10.6 n’ayant que 3 jours. Cette 1.10.6 corrige pourtant une faille d’échappement (un `--` suivi d’un caractère de suppression n’était pas lu comme un commentaire) : sans conséquence ici, puisque `mysql2` n’est jamais chargée, mais npm garde la 1.10.5 tant qu’elle satisfait ^1.10.0. À la prochaine mise à jour, une fois ses 7 jours passés, la monter avec `npm update sql-escaper`. À retirer quand Prisma demande une `mysql2` corrigée. `postcss-selector-parser` passe en 7.2.1 sans forçage, ce qui ferme l’avis moyen. Le forçage de `magic-string` reste : la 1.5.3, dernière version, n’a pas encore 7 jours.
 
 ## Conséquences
 
